@@ -17,10 +17,12 @@ import StepPanel from './components/StepPanel';
 import EnvironmentPanel from './components/EnvironmentPanel';
 import ComparisonPanel from './components/ComparisonPanel';
 import PaperResultsPanel from './components/PaperResultsPanel';
+import LearnSection from './learn/LearnSection';
 
-type Tab = 'sim' | 'compare' | 'paper' | 'about';
+type Tab = 'learn' | 'sim' | 'compare' | 'paper' | 'about';
 
 const TABS: { id: Tab; label: string }[] = [
+  { id: 'learn', label: 'بخش اول' },
   { id: 'sim', label: 'شبیه‌ساز تعاملی' },
   { id: 'compare', label: 'مقایسهٔ واقعی روش‌ها' },
   { id: 'paper', label: 'نتایج مقاله (PDF)' },
@@ -275,6 +277,17 @@ export default function App() {
       </div>
 
       <main className="main-area" ref={mainRef}>
+        {tab === 'learn' ? (
+          <div className="page-narrow">
+            <LearnSection
+              onBackToSim={() => {
+                setTab('sim');
+                mainRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            />
+          </div>
+        ) : null}
+
         {tab === 'sim' ? (
           <div className="sim-layout">
             <MethodPicker activeId={activeId} onSelect={selectMethod} />
